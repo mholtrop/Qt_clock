@@ -75,6 +75,11 @@ if __name__ == '__main__':
     if args.debug:
         print("Debug flag is set to:", args.debug)
 
+    if len(args.sensor) == 0:
+        args.sensor.append('E4:5D:39:EE:F8:C0=inside')
+        args.sensor.append('F8:FB:90:42:8E:27=outside')
+
+
     clock = Clock_widget(args.frameless, web=args.web, debug=args.debug,
                          sensors=parse_sensors(args.sensor))
 
